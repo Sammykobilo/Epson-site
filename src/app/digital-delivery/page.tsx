@@ -1,0 +1,8 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+
+export const metadata: Metadata = { title: "Digital Product Delivery Policy", description: "How Epson Centre delivers digital products after confirmed payment.", alternates: { canonical: "/digital-delivery" } };
+
+export default function DeliveryPolicyPage() {
+  return <div className="page-shell"><section className="page-hero"><div className="container"><p className="eyebrow">Digital products</p><h1>Digital Product Delivery Policy</h1><p>Information about payment confirmation, email delivery, and secure download links.</p></div></section><section className="section"><article className="container policy-content"><h2>When delivery happens</h2><p>Digital products are delivered only after the payment provider confirms successful payment. The checkout confirmation page alone does not authorize a download.</p><h2>Where products are delivered</h2><p>A time-limited, secure download link is sent to the email address entered at checkout. Confirm the address before paying and check spam or junk folders if you do not see the message.</p><h2>Link limits</h2><p>Download links expire after the configured period and have a limited number of uses. Do not share your link. If you cannot access a product, contact support with your order number so the order can be verified.</p><h2>Unavailable products</h2><p>Products without a configured digital file are not eligible for checkout. Contact support if a product listing appears unavailable.</p><h2>Support</h2><p>For assistance, visit <Link href="/contact">Epson Centre Support</Link>.</p></article></section></div>;
+}

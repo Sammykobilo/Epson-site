@@ -1,0 +1,174 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN
+  CUSTOMER
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  CANCELLED
+  REFUNDED
+}
+
+enum FulfillmentStatus {
+  PENDING
+  DELIVERED
+  EMAIL_FAILED
+  REVOKED
+  MANUAL_REVIEW
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String?
+  role         UserRole @default(CUSTOMER)
+  passwordHash String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Product {
+  id                String      @id @default(cuid())
+  name              String
+  slug              String      @unique
+  printerModel      String      @unique
+  series            String
+  description       String      @db.Text
+  shortDescription  String
+  priceCents        Int         @default(1000)
+  currency          String      @default("USD")
+  image             String?
+  digitalFileKey    String?
+  digitalFileName   String?
+  digitalFileSize   BigInt?
+  downloadLimit     Int         @default(3)
+  downloadExpiryDays Int        @default(7)
+  seoTitle          String?
+  seoDescription    String?
+  isPublished       Boolean     @default(true)
+  createdAt         DateTime    @default(now())
+  updatedAt         DateTime    @updatedAt
+  orderItems        OrderItem[]
+  downloads         Download[]
+}
+
+model Order {
+  id                String            @id @default(cuid())
+  orderNumber       String            @unique
+  customerEmail     String
+  customerName      String?
+  totalCents        Int
+  currency          String            @default("USD")
+  paymentStatus     PaymentStatus     @default(PENDING)
+  fulfillmentStatus FulfillmentStatus @default(PENDING)
+  paymentReference  String?           @unique
+  fulfilledAt       DateTime?
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+  items             OrderItem[]
+  payments          Payment[]
+  downloads         Download[]
+
+  @@index([customerEmail])
+  @@index([paymentStatus, fulfillmentStatus])
+}
+
+model OrderItem {
+  id             String  @id @default(cuid())
+  orderId        String
+  productId      String
+  quantity       Int
+  unitPriceCents Int
+  order          Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product        Product @relation(fields: [productId], references: [id], onDelete: Restrict)
+
+  @@unique([orderId, productId])
+}
+
+model Payment {
+  id          String        @id @default(cuid())
+  orderId     String
+  provider    String
+  reference   String        @unique
+  amountCents Int
+  currency    String
+  providerAmount   Int?
+  providerCurrency String?
+  status      PaymentStatus @default(PENDING)
+  rawEventId  String?       @unique
+  createdAt   DateTime      @default(now())
+  order       Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId, status])
+}
+
+model Download {
+  id               String   @id @default(cuid())
+  orderId          String
+  productId        String
+  customerEmail    String
+  tokenHash        String   @unique
+  downloadCount    Int      @default(0)
+  maxDownloads     Int
+  createdAt        DateTime @default(now())
+  expiresAt        DateTime
+  lastDownloadedAt DateTime?
+  deliveryStatus   String   @default("PENDING")
+  order            Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product          Product  @relation(fields: [productId], references: [id], onDelete: Restrict)
+  events           DownloadEvent[]
+
+  @@index([orderId, productId])
+  @@index([expiresAt])
+}
+
+model DownloadEvent {
+  id         String   @id @default(cuid())
+  downloadId String
+  orderId    String
+  productId  String
+  customerEmail String
+  downloadedAt DateTime @default(now())
+  download   Download @relation(fields: [downloadId], references: [id], onDelete: Cascade)
+
+  @@index([orderId, downloadedAt])
+  @@index([productId, downloadedAt])
+}
+
+model BlogPost {
+  id              String    @id @default(cuid())
+  title           String
+  slug            String    @unique
+  content         String    @db.Text
+  excerpt         String
+  featuredImage   String?
+  seoTitle        String?
+  seoDescription  String?
+  keywords        String[]  @default([])
+  relatedProductSlugs String[] @default([])
+  published       Boolean   @default(false)
+  publishedAt     DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  orderReference String?
+  subject   String
+  message   String   @db.Text
+  createdAt DateTime @default(now())
+}

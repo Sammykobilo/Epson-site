@@ -1,0 +1,8 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+
+export const metadata: Metadata = { title: "About Epson Centre", description: "Learn about Epson Centre, an independent source for Epson printer resetter products and support information.", alternates: { canonical: "/about" } };
+
+export default function AboutPage() {
+  return <div className="page-shell"><section className="page-hero"><div className="container"><p className="eyebrow">About us</p><h1>About Epson Centre</h1><p>Independent digital products and printer support information, organized around the model you own.</p></div></section><section className="section"><article className="container policy-content"><h2>Our purpose</h2><p>Epson Centre helps visitors find model-specific adjustment program information, digital products, and practical guidance for common Epson printer maintenance questions.</p><h2>What we provide</h2><p>Our catalogue lists digital programs for supported models. Product availability depends on an administrator configuring the corresponding file. We also publish original informational guides to help explain compatibility and troubleshooting considerations.</p><h2>Independent service</h2><p>Epson Centre is an independent website and is not affiliated with, endorsed by, or sponsored by Epson Corporation. Epson and its product names are trademarks of their respective owner. We do not claim to be an official Epson service provider.</p><h2>Support</h2><p>For questions about an order or product, use our <Link href="/contact">contact form</Link> and include your order number where relevant.</p></article></section></div>;
+}
