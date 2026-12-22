@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { AddToCartButton, ProductCard } from "@/components/storefront";
 import { PrinterPhoto } from "@/components/printer-photo";
 import { ResetGuide } from "@/components/reset-guide";
@@ -24,6 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ productSl
 
 export default async function ProductDetailPage({ params }: { params: Promise<{ productSlug: string }> }) {
   const { productSlug } = await params;
+  if (productSlug === "epson-l3115-resetter") redirect("/epson-l3315-resetter/");
   const [product, catalogProducts] = await Promise.all([
     getCatalogProductBySlug(productSlug),
     getCatalogProducts(),

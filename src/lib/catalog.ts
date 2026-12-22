@@ -13,7 +13,7 @@ export const products: Product[] = [
   { model: "L3111", series: "L", slug: "epson-l3111-resetter", summary: "Epson L3111 resetter and adjustment program for supported maintenance tasks." },
   { model: "L3110", series: "L", slug: "epson-l3110-resetter", summary: "Epson L3110 adjustment program and guidance for waste ink counter maintenance." },
   { model: "L3150", series: "L", slug: "epson-l3150-resetter", summary: "Epson L3150 resetter support for common maintenance and counter issues." },
-  { model: "L3115", series: "L", slug: "epson-l3115-resetter", summary: "Adjustment program information and reset support for the Epson L3115." },
+  { model: "L3315", series: "L", slug: "epson-l3315-resetter", summary: "Adjustment program information and reset support for the Epson L3315." },
   { model: "L3116", series: "L", slug: "epson-l3116-resetter", summary: "Model-specific Epson L3116 resetter and maintenance guidance." },
   { model: "L130", series: "L", slug: "epson-l130-resetter", summary: "Epson L130 adjustment program support for compatible maintenance tasks." },
   { model: "L220", series: "L", slug: "epson-l220-resetter", summary: "Resetter and adjustment program information for Epson L220 printers." },

@@ -65,7 +65,7 @@ No ZIP files are included in this repository. Add only the legitimate product fi
    npm run db:seed
    ```
 
-   All products start at $10.00 USD. The seed does not add or fabricate digital files. Products cannot be checked out until their real ZIP file has been uploaded privately.
+   All products start at $10.00 USD. The seed does not add or fabricate digital files. Products cannot be checked out until a real ZIP or RAR file has been uploaded privately.
 
 5. Configure administrator login:
 
@@ -124,9 +124,9 @@ Set `RESEND_API_KEY` and a verified `EMAIL_FROM` sender. Orders are marked paid 
 
 ### Private storage
 
-Create a private S3-compatible bucket and set `STORAGE_BUCKET`, `STORAGE_REGION`, `STORAGE_ACCESS_KEY`, and `STORAGE_SECRET_KEY`. Set `STORAGE_ENDPOINT` only when your provider requires a custom endpoint (for example, an R2 endpoint). Do not make the bucket public. The admin upload endpoint accepts ZIP files up to 100 MB and stores them under server-generated private keys. Downloads use short-lived signed storage URLs behind random, hashed, expiring application tokens.
+Create a private S3-compatible bucket and set `STORAGE_BUCKET`, `STORAGE_REGION`, `STORAGE_ACCESS_KEY`, and `STORAGE_SECRET_KEY`. Set `STORAGE_ENDPOINT` only when your provider requires a custom endpoint (for example, an R2 endpoint). Do not make the bucket public. The admin upload endpoint accepts ZIP and RAR files up to 100 MB and stores them under server-generated private keys. Known shared archive filenames are assigned to every listed model using one stored copy. Downloads use short-lived signed storage URLs behind random, hashed, expiring application tokens.
 
-Upload each actual model-specific ZIP from `/admin`. The product record controls the file mapping; client input never chooses a storage key. The initial download policy is three successful download requests and seven days, adjustable per product in the database. Admin email resend issues a replacement token and resets the prior link.
+Upload each actual archive from `/admin`, selecting a product named in a shared archive's filename. Uploading another archive for a mapped model replaces its current file. The product record controls the file mapping; client input never chooses a storage key. The initial download policy is three successful download requests and seven days, adjustable per product in the database. Admin email resend issues a replacement token and resets the prior link.
 
 ## Admin dashboard
 
@@ -134,7 +134,7 @@ Open `/admin` and sign in with `ADMIN_EMAIL` and the password matching `ADMIN_PA
 
 - Sales, order, and download summary metrics
 - Product price changes
-- Private ZIP upload/replacement
+- Private ZIP/RAR upload and replacement
 - Blog post creation, editing, SEO fields, related printer models, and publish/draft controls
 - Recent order status
 - Delivery email resend for paid orders
@@ -145,7 +145,7 @@ The blog editor stores plain-text paragraphs and accepts featured-image paths on
 ## Important runtime boundaries
 
 - Payment, email, database, and private storage integrations require real provider credentials. Without them, checkout and delivery remain unavailable by design.
-- Product ZIP files are owner-supplied; this project does not fabricate programs.
+- Product archives are owner-supplied; this project does not fabricate programs.
 - The product catalogue and editorial guides include initial seed/static site content. Keep technical instructions aligned with the exact supplied utility and printer model.
 - Admin sessions use secure, HTTP-only, SameSite=Strict cookies; HTTPS is required in production.
 - This project does not currently include application-level rate limiting. Configure edge/WAF rate limits for `/api/admin/login`, `/api/checkout`, `/api/contact`, and `/api/download/*` before exposing a production deployment.
@@ -167,7 +167,7 @@ npm run db:studio
 2. Provision managed PostgreSQL, configure `DATABASE_URL`, and run `npm run db:deploy`.
 3. Configure the selected production payment providers, webhook/IPN secrets, Resend, and private object storage credentials in the host's secret manager. Set the M-Pesa exchange rate and production environments explicitly where applicable.
 4. Set a public HTTPS `NEXT_PUBLIC_SITE_URL`, strong independent admin/download signing secrets, and an admin email/password hash.
-5. Seed the database once, sign into `/admin`, set product prices, and upload the actual ZIP for each model that should be purchasable.
+5. Seed the database once, sign into `/admin`, set product prices, and upload each actual archive. Known shared filenames assign their file to all models they list.
 6. Configure each enabled provider's webhook/IPN callbacks and edge rate limiting. Test successful, failed, cancelled, duplicate-callback, email-failure, refund, expired-link, and download-limit flows in provider test mode.
 7. Run `npm run lint`, `npm run build`, and `npm run db:deploy` before deployment. Verify backups, monitoring, provider alerts, and privacy/legal obligations for the chosen host and market.
 
