@@ -61,7 +61,7 @@ export function PrinterPhoto({
   model: string;
   series: Product["series"];
   href?: string;
-  variant?: "card" | "detail";
+  variant?: "card" | "detail" | "hero";
 }) {
   const photo = representativePhotos[series];
   const image = (
@@ -78,19 +78,23 @@ export function PrinterPhoto({
     </>
   );
 
+  const visual = href ? (
+    <Link
+      className="printer-visual"
+      href={href}
+      aria-label={`View Epson ${model} details; representative photo shows Epson ${photo.shownModel}`}
+    >
+      {image}
+    </Link>
+  ) : variant === "hero" ? (
+    <div className="hero-photo-visual">{image}</div>
+  ) : (
+    <div className="purchase-visual">{image}</div>
+  );
+
   return (
     <figure className={`printer-photo printer-photo-${variant}`}>
-      {href ? (
-        <Link
-          className="printer-visual"
-          href={href}
-          aria-label={`View Epson ${model} details; representative photo shows Epson ${photo.shownModel}`}
-        >
-          {image}
-        </Link>
-      ) : (
-        <div className="purchase-visual">{image}</div>
-      )}
+      {visual}
       <figcaption className="image-credit">
         Photo: <a href={photo.sourceUrl} target="_blank" rel="noreferrer">“{photo.title}” by {photo.creator}</a>;
         resized by Wikimedia Commons. Licensed under{" "}

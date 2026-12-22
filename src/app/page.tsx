@@ -3,6 +3,7 @@ import { products } from "@/lib/catalog";
 import { getCatalogProducts } from "@/lib/catalog-data";
 import { ProductCard, ProductSearch } from "@/components/storefront";
 import { FaqList } from "@/components/faq-list";
+import { PrinterPhoto } from "@/components/printer-photo";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 const popularModels = ["L3110", "L3150", "L3111", "L380", "L385", "L485", "TX550W", "SX510W"];
@@ -49,9 +50,12 @@ export default async function Home() {
             <div className="hero-actions"><Link className="button button-red" href="/products">Browse Epson Resetters</Link><Link className="button button-white" href="/printer-models">Find My Printer <span>→</span></Link></div>
             <p className="hero-footnote">Independent printer support · Clear compatibility · Digital delivery</p>
           </div>
-          <div className="hero-art" aria-label="Illustration of a desktop printer">
-            <div className="hero-paper"><span /><span /><span /></div><div className="hero-printer"><div className="printer-top"><i /><b /></div><div className="printer-body"><span className="printer-brand">EC</span><span className="printer-status" /><span className="printer-slot" /></div><div className="printer-tray" /></div>
-            <div className="hero-model-note"><span className="status-dot" /> Find by printer model <strong>L3110 · L3150 · more</strong></div>
+          <div className="hero-art">
+            <PrinterPhoto model="L3110" series="L" variant="hero" />
+            <Link className="hero-model-note" href="/#model-search" aria-label="Search by Epson printer model">
+              <span className="status-dot" />
+              <span>Find by printer model<strong>L3110 · L3150 · more</strong></span>
+            </Link>
           </div>
         </div>
       </section>

@@ -53,26 +53,18 @@ button { cursor: pointer; }
 .button-white:hover, .button-outline:hover { color: var(--red); border-color: var(--red); }
 .button-outline { color: #333; background: #fff; border-color: #dcdcdc; }
 .hero-footnote { margin: 19px 0 0; color: #777; font-size: 11px; }
-.hero-art { height: 350px; position: relative; display: flex; align-items: center; justify-content: center; border: 1px solid #e7e5e5; border-radius: 3px; background: radial-gradient(circle at 50% 42%, #fff 0 19%, #f8f7f7 20% 55%, #efeded 100%); }
+.hero-art { height: 350px; position: relative; overflow: hidden; border: 1px solid #e7e5e5; border-radius: 3px; background: radial-gradient(circle at 50% 42%, #fff 0 19%, #f8f7f7 20% 55%, #efeded 100%); }
 .hero-art::before, .hero-art::after { content: ""; position: absolute; border-radius: 50%; border: 1px solid rgba(210,31,43,.08); }
 .hero-art::before { width: 300px; height: 300px; }
 .hero-art::after { width: 240px; height: 240px; }
-.hero-paper { position: absolute; z-index: 1; top: 40px; left: calc(50% - 54px); width: 106px; height: 165px; padding: 30px 14px; background: white; box-shadow: 0 7px 20px #29292915; transform: rotate(4deg); }
-.hero-paper span { display: block; height: 4px; margin: 0 0 12px; background: #e8e8e8; }
-.hero-paper span:first-child { width: 45px; height: 7px; background: #edb6b8; }
-.hero-paper span:nth-child(2) { width: 70px; }
-.hero-paper span:nth-child(3) { width: 55px; }
-.hero-printer { width: 240px; position: relative; z-index: 2; margin-top: 55px; }
-.printer-top { position: relative; width: 190px; height: 65px; margin: 0 auto -1px; border-radius: 13px 13px 0 0; border: 1px solid #cfcfcf; background: linear-gradient(150deg,#fff,#e6e6e6); }
-.printer-top i { position: absolute; width: 96px; height: 7px; bottom: 0; left: 46px; border-radius: 9px 9px 0 0; background: #333; }
-.printer-top b { position: absolute; right: 18px; top: 18px; width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
-.printer-body { position: relative; height: 98px; border: 1px solid #bdbdbd; border-radius: 9px 9px 16px 16px; background: linear-gradient(145deg,#fdfdfd,#ddd); box-shadow: 0 20px 26px #22222214; }
-.printer-brand { position: absolute; left: 21px; top: 26px; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: var(--red); color: white; font-size: 7px; font-weight: 800; }
-.printer-status { position: absolute; top: 31px; right: 21px; width: 10px; height: 10px; border: 2px solid #aaa; border-radius: 50%; }
-.printer-slot { position: absolute; bottom: 18px; left: 55px; width: 130px; height: 6px; border-radius: 10px; background: #555; }
-.printer-tray { width: 186px; height: 19px; margin: -3px auto 0; border-radius: 0 0 6px 6px; background: linear-gradient(#c4c4c4,#ededed); }
-.hero-model-note { position: absolute; right: 17px; bottom: 16px; z-index: 3; display: grid; grid-template-columns: 9px 1fr; column-gap: 9px; align-items: center; width: 195px; padding: 13px; border: 1px solid var(--line); border-radius: 4px; background: rgba(255,255,255,.94); box-shadow: var(--shadow); color: #666; font-size: 10px; }
-.hero-model-note strong { grid-column: 2; color: #333; font-size: 11px; }
+.printer-photo-hero { position: absolute; inset: 0; z-index: 1; }
+.hero-photo-visual { position: absolute; inset: 0 0 36px; }
+.printer-photo-hero .printer-photo-image { padding: 6px 15px 16px; }
+.printer-photo-hero .image-credit { position: absolute; right: 8px; bottom: 3px; left: 8px; z-index: 2; padding: 3px 6px; background: rgba(255,255,255,.86); font-size: 8px; line-height: 1.3; }
+.hero-model-note { position: absolute; right: 17px; bottom: 43px; z-index: 3; display: grid; grid-template-columns: 9px 1fr; column-gap: 9px; align-items: center; width: 195px; padding: 13px; border: 1px solid var(--line); border-radius: 4px; background: rgba(255,255,255,.96); box-shadow: var(--shadow); color: #666; font-size: 10px; text-decoration: none; transition: border-color .17s ease, box-shadow .17s ease, transform .17s ease; }
+.hero-model-note:hover { transform: translateY(-2px); border-color: var(--red); box-shadow: 0 10px 24px #22222218; }
+.hero-model-note:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+.hero-model-note strong { display: block; color: #333; font-size: 11px; }
 .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #438d64; }
 
 .search-section { position: relative; z-index: 5; padding: 0 0 36px; background: #f3f3f3; }
@@ -442,8 +434,6 @@ button { cursor: pointer; }
   .hero-art { height: 280px; }
   .hero-art::before { width: 240px; height: 240px; }
   .hero-art::after { width: 190px; height: 190px; }
-  .hero-paper { top: 24px; }
-  .hero-printer { transform: scale(.86); margin-top: 45px; }
   .search-section { padding-bottom: 22px; }
   .search-panel { grid-template-columns: 1fr; gap: 12px; padding: 17px; }
   .search-panel h2 { font-size: 19px; }
@@ -516,7 +506,7 @@ button { cursor: pointer; }
   .cart-link { gap: 5px; font-size: 11px; }
   .hero-actions { align-items: stretch; flex-direction: column; }
   .hero-actions .button { width: 100%; }
-  .hero-model-note { right: 8px; bottom: 8px; transform: scale(.9); transform-origin: bottom right; }
+  .hero-model-note { right: 8px; bottom: 40px; transform: scale(.9); transform-origin: bottom right; }
   .section-heading { flex-direction: column; }
   .product-grid { gap: 8px; }
   .printer-visual { min-height: 108px; }
