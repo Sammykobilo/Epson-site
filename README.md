@@ -4,8 +4,16 @@ Epson Centre is a Next.js full-stack digital-product store for model-specific Ep
 
 Epson Centre is independent and is not affiliated with, endorsed by, or sponsored by Epson Corporation. Product names are trademarks of their respective owner.
 
-Printer graphics in the storefront are original schematic illustrations, not official Epson product photographs.
-Each printer product page also includes an original six-panel illustrated maintenance workflow labeled for that page's model. It is a general visual aid, not a screenshot or a substitute for the compatible utility's model-specific instructions.
+Product cards and product pages use representative Epson printer photos by series; the pictured model is identified beside each photo and may differ from the catalog model. Photos are Creative Commons licensed and attributed next to each image. The maintenance workflows use original schematic illustrations, not official Epson product photographs. They are general visual aids, not screenshots or substitutes for the compatible utility's model-specific instructions.
+
+## Printer photo credits
+
+The following representative images are resized from Wikimedia Commons for display. Each image remains under its listed license.
+
+- L series: [Epson ET-2550 printer](https://commons.wikimedia.org/wiki/File:Epson_ET-2550_printer.jpg), by Santeri Viinamäki, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- SX series: [Epson EP-803A 2](https://commons.wikimedia.org/wiki/File:Epson_EP-803A_2.jpg), by Mr.ちゅらさん, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- TX series: [Epson Stylus S22-3859](https://commons.wikimedia.org/wiki/File:Epson_Stylus_S22-3859.jpg), by Raimond Spekking, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- PX series: [Epson Stylus Photo R2000 Impresora 2014-03](https://commons.wikimedia.org/wiki/File:Epson_Stylus_Photo_R2000_Impresora_2014-03.jpg), by Pezgata, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
 
 ## Stack
 

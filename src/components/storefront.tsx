@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { guideSlugs, products, productTitle } from "@/lib/catalog";
 import { addToCart, buyNow, useCart } from "@/lib/cart";
-import { PrinterPicture } from "./printer-picture";
+import { PrinterPhoto } from "./printer-photo";
 
 export function Header() {
   const { count } = useCart();
@@ -102,10 +102,7 @@ export function ProductCard({ product }: { product: (typeof products)[number] })
   const [message, setMessage] = useState("");
   return (
     <article className="product-card">
-      <Link className="printer-visual" href={`/${product.slug}/`} aria-label={`View Epson ${product.model} resetter`}>
-        <PrinterPicture model={product.model} series={product.series} />
-        <span className="image-note">Illustration</span>
-      </Link>
+      <PrinterPhoto model={product.model} series={product.series} href={`/${product.slug}/`} />
       <div className="product-card-content">
         <span className="product-series">Epson {product.series} Series</span>
         <h3><Link href={`/${product.slug}/`}>{productTitle(product)}</Link></h3>

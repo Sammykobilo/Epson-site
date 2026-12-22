@@ -108,10 +108,16 @@ button { cursor: pointer; }
 .product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; }
 .product-card { min-width: 0; overflow: hidden; border: 1px solid var(--line); background: #fff; transition: box-shadow .18s ease, transform .18s ease; }
 .product-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.printer-photo { min-width: 0; margin: 0; }
 .printer-visual { position: relative; min-height: 170px; display: flex; align-items: center; justify-content: center; overflow: hidden; border-bottom: 1px solid #eee; background: linear-gradient(145deg,#f8f8f8,#efeeee); }
 .printer-visual::before { content: ""; position: absolute; width: 170px; height: 170px; border: 1px solid #dfdada; border-radius: 50%; }
 .purchase-visual { position: relative; }
-.image-note { position: absolute; z-index: 2; top: 10px; left: 10px; padding: 4px 6px; background: #ffffffd9; color: #666; font-size: 8px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.printer-photo-image { z-index: 1; object-fit: contain; padding: 18px; }
+.image-note { position: absolute; z-index: 2; top: 10px; left: 10px; max-width: calc(100% - 20px); padding: 4px 6px; background: #ffffffd9; color: #555; font-size: 8px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.image-credit { padding: 5px 8px; color: #666; font-size: 8px; line-height: 1.4; }
+.image-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.image-credit a:hover { color: var(--red); }
+.printer-photo-card .image-credit { min-height: 31px; border-bottom: 1px solid #eee; }
 .printer-visual .printer-paper, .purchase-visual .printer-paper { position: absolute; top: 18px; width: 58px; height: 85px; background: white; box-shadow: 0 3px 8px #22222215; }
 .printer-visual .printer-paper::before, .purchase-visual .printer-paper::before { content: ""; position: absolute; top: 20px; left: 9px; width: 38px; height: 4px; background: #e3e3e3; box-shadow: 0 12px #e3e3e3, 0 24px #e3e3e3; }
 .printer-picture { width: min(100%, 210px); height: 148px; position: relative; z-index: 1; }
@@ -239,7 +245,10 @@ button { cursor: pointer; }
 .detail-card ul { padding-left: 20px; }
 .check-list li { margin: 7px 0; }
 .purchase-panel { position: sticky; top: 15px; padding: 19px; border: 1px solid var(--line); background: #fff; box-shadow: 0 8px 24px #22222208; }
-.purchase-visual { height: 170px; position: relative; display: flex; justify-content: center; align-items: center; overflow: hidden; margin: -19px -19px 17px; background: linear-gradient(145deg,#f8f8f8,#eee); }
+.printer-photo-detail { margin: -19px -19px 17px; }
+.printer-photo-detail .purchase-visual { height: 170px; display: flex; justify-content: center; align-items: center; overflow: hidden; background: linear-gradient(145deg,#f8f8f8,#eee); }
+.printer-photo-detail .printer-photo-image { padding: 13px 22px; }
+.printer-photo-detail .image-credit { padding: 5px 10px 0; }
 .purchase-visual .printer-shape { width: 155px; height: 68px; margin-top: 50px; }
 .purchase-visual .printer-shape i { left: 22px; right: 22px; }
 .purchase-visual .printer-shape small { left: 38px; width: 79px; }
